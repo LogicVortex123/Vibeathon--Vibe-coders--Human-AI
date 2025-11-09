@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumate - AI Resume Optimizer & Job Matcher</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Theme Toggle -->
+        <div class="theme-toggle-wrapper">
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+        
+        <header>
+            <div class="logo">
+                <div class="logo-icon-wrapper">
+                    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="6" width="32" height="36" rx="4" fill="url(#logoGradient)"/>
+                        <path d="M16 18h16M16 24h12M16 30h16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="32" cy="14" r="3" fill="white"/>
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" id="logoStop1" style="stop-color:#06b6d4;stop-opacity:1" />
+                                <stop offset="50%" id="logoStop2" style="stop-color:#3b82f6;stop-opacity:1" />
+                                <stop offset="100%" id="logoStop3" style="stop-color:#8b5cf6;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Resumate</span>
+            </div>
+            <h1>AI-Powered Resume Optimizer</h1>
+            <p class="subtitle">Transform your resume into a job-winning document</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="card upload-card">
+                    <div class="card-header">
+                        <h2>Upload Your Resume</h2>
+                        <p class="card-description">Get instant AI-powered feedback and job matches</p>
+                    </div>
+                    <form id="resumeForm">
+                        <div class="form-group">
+                            <label for="resumeFile" class="file-upload-label">
+                                <div class="upload-content">
+                                    <div class="upload-icon-wrapper">
+                                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </div>
+                                    <div class="upload-text">
+                                        <span class="upload-main-text">Click to upload or drag and drop</span>
+                                        <span class="upload-sub-text">PDF, DOCX, or TXT (Max 10MB)</span>
+                                    </div>
+                                </div>
+                                <input 
+                                    type="file" 
+                                    id="resumeFile" 
+                                    name="resumeFile" 
+                                    accept=".pdf,.docx,.doc,.txt"
+                                    style="display: none;"
+                                >
+                            </label>
+                            <div id="fileName" class="file-name-display" style="display: none;"></div>
+                        </div>
+
+                        <div class="form-group optional-section">
+                            <label for="pastedText" class="optional-label">
+                                <span>Pasted Resume Text</span>
+                                <span class="optional-badge">Client-side</span>
+                            </label>
+                            <textarea id="pastedText" name="pastedText" rows="10" placeholder="Paste your resume text here..."></textarea>
+                        </div>
+                        
+                        <div class="form-group optional-section">
+                            <label for="portfolioUrl" class="optional-label">
+                                <span>Portfolio URL</span>
+                                <span class="optional-badge">Optional</span>
+                            </label>
+                            <input 
+                                type="url" 
+                                id="portfolioUrl" 
+                                name="portfolioUrl" 
+                                placeholder="https://yourportfolio.com"
+                            >
+                        </div>
+                        
+                        <div class="button-group">
+                            <button type="submit" id="analyzeBtn" class="btn btn-primary btn-large">
+                                <span class="btn-text">
+                                    <span class="btn-icon">✨</span>
+                                    Analyze Resume
+                                </span>
+                                <span class="btn-loader" style="display: none;">
+                                    <span class="spinner"></span>
+                                    Analyzing...
+                                </span>
+                            </button>
+                            <button type="button" id="matchJobsBtn" class="btn btn-secondary btn-large" disabled>
+                                <span class="btn-text">
+                                    <span class="btn-icon">🎯</span>
+                                    Find Matching Jobs
+                                </span>
+                                <span class="btn-loader" style="display: none;">
+                                    <span class="spinner"></span>
+                                    Matching...
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Analysis Results Section -->
+            <section id="analysisSection" class="results-section" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Resume Analysis</h2>
+                        <div class="ats-badge">
+                            <span class="ats-icon">🤖</span>
+                            <span>ATS Compatible</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Score Card -->
+                    <div class="score-card">
+                        <div class="score-circle">
+                            <svg class="score-ring" viewBox="0 0 200 200">
+                                <defs>
+                                    <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" id="scoreStop1" style="stop-color:#06b6d4;stop-opacity:1" />
+                                        <stop offset="50%" id="scoreStop2" style="stop-color:#3b82f6;stop-opacity:1" />
+                                        <stop offset="100%" id="scoreStop3" style="stop-color:#8b5cf6;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <circle class="score-ring-bg" cx="100" cy="100" r="90"></circle>
+                                <circle class="score-ring-fill" id="scoreRing" cx="100" cy="100" r="90"></circle>
+                            </svg>
+                            <div class="score-content">
+                                <div class="score-value" id="overallScore">0</div>
+                                <div class="score-label">Overall Score</div>
+                            </div>
+                        </div>
+                        <div class="score-breakdown">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Structure</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="structureScore" style="width: 0%"></div>
+                                </div>
+                                <span class="breakdown-value" id="structureValue">0/25</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Keywords</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="keywordsScore" style="width: 0%"></div>
+                                </div>
+                                <span class="breakdown-value" id="keywordsValue">0/30</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Formatting</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="formattingScore" style="width: 0%"></div>
+                                </div>
+                                <span class="breakdown-value" id="formattingValue">0/25</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Skills</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="skillsScore" style="width: 0%"></div>
+                                </div>
+                                <span class="breakdown-value" id="skillsValue">0/20</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metrics -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">📝</div>
+                            <div class="metric-value" id="wordCount">0</div>
+                            <div class="metric-label">Words</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">💼</div>
+                            <div class="metric-value" id="skillsCount">0</div>
+                            <div class="metric-label">Skills Found</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">✅</div>
+                            <div class="metric-value" id="actionVerbs">0</div>
+                            <div class="metric-label">Action Verbs</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">📈</div>
+                            <div class="metric-value" id="quantifiable">0</div>
+                            <div class="metric-label">Quantifiable Achievements</div>
+                        </div>
+                    </div>
+
+                    <!-- Skills List -->
+                    <div class="skills-section">
+                        <h3>🔧 Skills Detected</h3>
+                        <div class="skills-list" id="skillsList"></div>
+                    </div>
+
+                    <!-- Suggestions -->
+                    <div class="suggestions-section">
+                        <h3>💡 Suggestions for Improvement</h3>
+                        <div id="suggestionsList" class="suggestions-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Job Matches Section -->
+            <section id="jobMatchesSection" class="results-section" style="display: none;">
+                <div class="card">
+                    <h2>🎯 Job Matches</h2>
+                    <div id="jobMatchesList" class="job-matches-list"></div>
+                </div>
+            </section>
+
+            <!-- People Section -->
+            <section id="peopleSection" class="results-section" style="display: none;">
+                <div class="card">
+                    <h2>👥 People at Matched Companies</h2>
+                    <div id="peopleList" class="job-matches-list"></div>
+                    <div id="peopleNote" class="card-description" style="margin-top: .5rem;"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>Resumate - Powered by AI & NLP</p>
+                <p class="footer-tagline">Your career, optimized</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
